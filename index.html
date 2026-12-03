@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobAutoFill — Human-in-the-Loop Multi-Step Form Agent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-5xl mx-auto px-6 py-12">
+    <header class="border-b border-slate-800 pb-6 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-2">
+          Human-in-the-Loop Agent • Python + Playwright
+        </span>
+        <h1 class="text-3xl font-bold tracking-tight text-white">JobAutoFill Cockpit</h1>
+        <p class="text-slate-400 text-sm mt-1">Deterministic DOM orchestration, Pydantic schema validation, and mandatory pre-submit approval gates.</p>
+      </div>
+      <a href="https://github.com/Nimal2005/job-autofill-agent" target="_blank"
+         class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-medium text-white border border-slate-700 transition">
+        GitHub Repository →
+      </a>
+    </header>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-1">01. Observe & Filter</div>
+        <h2 class="text-lg font-semibold text-white mb-2">DOM Visibility Guard</h2>
+        <p class="text-sm text-slate-400">Inspects live accessibility labels while isolating hidden and honeypot fields (<code>offsetParent === null</code>).</p>
+      </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">02. Reason & Validate</div>
+        <h2 class="text-lg font-semibold text-white mb-2">Pydantic LLM Mapper</h2>
+        <p class="text-sm text-slate-400">Matches canonical JSON rules first and constrains open-ended LLM answers to validated JSON schemas.</p>
+      </div>
+      <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">03. Safety Gate</div>
+        <h2 class="text-lg font-semibold text-white mb-2">Zero Auto-Submit</h2>
+        <p class="text-sm text-slate-400">Checkpoints step progress to disk and halts before final submission for explicit human review.</p>
+      </div>
+    </div>
+
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-semibold text-white">Interactive Agent Simulator</h3>
+        <button id="runSimBtn" onclick="runSimulation()"
+                class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition">
+          Run Demo Workflow
+        </button>
+      </div>
+      <div id="simLog" class="bg-slate-950 border border-slate-800 rounded-lg p-4 font-mono text-xs text-slate-300 space-y-1.5 min-h-[180px]">
+        <div class="text-slate-500">// Click "Run Demo Workflow" to simulate multi-step portal parsing and human-in-the-loop pause...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const steps = [
+      "[*] Navigating to target multi-step portal...",
+      "[Step 1] Observing DOM: 6 visible inputs found, 1 hidden honeypot field isolated.",
+      "  [+] Deterministic lookup: First Name -> 'Nimal', Last Name -> 'V', Email -> 'nimalsasi2005@gmail.com'",
+      "  [+] Uploaded resume: Nimal_V_Resume.pdf",
+      "  [>] Checkpoint saved to runs/execution_log.json. Advancing wizard...",
+      "[Step 2] Observing DOM: Custom <div> dropdown detected for 'Graduation Year' -> Selected '2027'",
+      "  [+] Pydantic LLM Mapper: Validated JSON response for 'Why this role?' (confidence: 0.94)",
+      "[HUMAN-IN-THE-LOOP GATE] Agent paused before final submission. Awaiting manual user review."
+    ];
+    function runSimulation() {
+      const box = document.getElementById("simLog");
+      box.innerHTML = "";
+      steps.forEach((line, idx) => {
+        setTimeout(() => {
+          const div = document.createElement("div");
+          div.textContent = line;
+          if (line.includes("HUMAN-IN-THE-LOOP")) div.className = "text-amber-400 font-semibold pt-2";
+          else if (line.includes("[+]")) div.className = "text-emerald-400";
+          box.appendChild(div);
+        }, idx * 350);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "personal": {
+    "first_name": "Nimal",
+    "last_name": "V",
+    "full_name": "Nimal V",
+    "email": "nimalsasi2005@gmail.com",
+    "phone": "+918838031662",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "postal_code": "600001"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/nimal-v-b35494292",
+    "github": "https://github.com/Nimal2005",
+    "portfolio": "https://github.com/Nimal2005"
+  },
+  "education": {
+    "university": "Sri Sairam Engineering College",
+    "degree": "Bachelor of Technology (B.Tech)",
+    "major": "Artificial Intelligence and Data Science",
+    "graduation_year": "2027",
+    "cgpa": "8.3"
+  },
+  "preferences": {
+    "work_authorization": "Authorized to work in India",
+    "requires_sponsorship": "No",
+    "notice_period": "Immediate",
+    "expected_ctc_lpa": "5.0"
+  },
+  "resume_path": "assets/Nimal_V_Resume.pdf",
+  "custom_answers": {
+    "why_this_role": "I am a B.Tech AI & Data Science undergraduate (2027) with hands-on software internship experience building Python backends, REST APIs, and end-to-end AI systems like Sentinel AI."
+  }
+}

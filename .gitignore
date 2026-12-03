@@ -1,0 +1,14 @@
+# Private user data & credentials
+profile.json
+.env
+assets/*.pdf
+!assets/.gitkeep
+
+# Runtime state & failure snapshots
+runs/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
